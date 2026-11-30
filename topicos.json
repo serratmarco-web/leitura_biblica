@@ -7,7 +7,7 @@
     {"id": "fe", "titulo": "Fé", "ordem": 4}
   ],
   "topicos": [
-    {"id": "tristeza", "titulo": "Tristeza", "icone": "🌧️", "categoria": "emocoes", "refs": [
+    {"id": "tristeza", "titulo": "Tristeza", "icone": "🌧️", "categoria": "emocoes", "apoio": true, "refs": [
       {"ref": "sl 34:18", "texto": "Perto está o Senhor dos que têm o coração quebrantado, e salva os contritos de espírito."},
       {"ref": "mt 5:4", "texto": "Bem-aventurados os que choram, porque eles serão consolados."},
       {"ref": "sl 30:5", "texto": "Porque a sua ira dura só um momento; no seu favor está a vida. O choro pode durar uma noite; pela manhã, porém, vem o cântico de júbilo."},
@@ -43,19 +43,19 @@
       {"ref": "2tm 1:7", "texto": "Porque Deus não nos deu o espírito de covardia, mas de poder, de amor e de moderação."},
       {"ref": "sl 56:3", "texto": "No dia em que eu temer, hei de confiar em ti."}
     ]},
-    {"id": "solidao", "titulo": "Solidão", "icone": "🫂", "categoria": "emocoes", "refs": [
+    {"id": "solidao", "titulo": "Solidão", "icone": "🫂", "categoria": "emocoes", "apoio": true, "refs": [
       {"ref": "dt 31:6", "texto": "Sede fortes e corajosos; não temais, nem vos atemorizeis diante deles; porque o Senhor vosso Deus é quem vai convosco. Não vos deixará, nem vos desamparará."},
       {"ref": "sl 27:10", "texto": "Se meu pai e minha mãe me abandonarem, então o Senhor me acolherá."},
       {"ref": "mt 28:20", "texto": "ensinando-os a observar todas as coisas que eu vos tenho mandado; e eis que eu estou convosco todos os dias, até a consumação dos séculos."},
       {"ref": "sl 68:6", "texto": "Deus faz que o solitário viva em família; liberta os presos e os faz prosperar; mas os rebeldes habitam em terra árida."}
     ]},
-    {"id": "luto", "titulo": "Luto", "icone": "🤍", "categoria": "emocoes", "refs": [
+    {"id": "luto", "titulo": "Luto", "icone": "🤍", "categoria": "emocoes", "apoio": true, "refs": [
       {"ref": "jo 11:25-26", "texto": "Declarou-lhe Jesus: Eu sou a ressurreição e a vida; quem crê em mim, ainda que morra, viverá; e todo aquele que vive, e crê em mim, jamais morrerá. Crês isto?"},
       {"ref": "1ts 4:13-14", "texto": "Não queremos, porém, irmãos, que sejais ignorantes acerca dos que já dormem, para que não vos entristeçais como os outros que não têm esperança. Porque, se cremos que Jesus morreu e ressurgiu, assim também aos que dormem, Deus, mediante Jesus, os tornará a trazer juntamente com ele."},
       {"ref": "sl 147:3", "texto": "sara os quebrantados de coração, e cura-lhes as feridas;"},
       {"ref": "2co 1:3-4", "texto": "Bendito seja o Deus e Pai de nosso Senhor Jesus Cristo, o Pai das misericórdias e Deus de toda a consolação, que nos consola em toda a nossa tribulação, para que também possamos consolar os que estiverem em alguma tribulação, pela consolação com que nós mesmos somos consolados por Deus."}
     ]},
-    {"id": "culpa", "titulo": "Culpa", "icone": "⚖️", "categoria": "emocoes", "refs": [
+    {"id": "culpa", "titulo": "Culpa", "icone": "⚖️", "categoria": "emocoes", "apoio": true, "refs": [
       {"ref": "rm 8:1", "texto": "Portanto, agora nenhuma condenação há para os que estão em Cristo Jesus."},
       {"ref": "sl 32:5", "texto": "Confessei-te o meu pecado, e a minha iniqüidade não encobri. Disse eu: Confessarei ao Senhor as minhas transgressões; e tu perdoaste a culpa do meu pecado."},
       {"ref": "is 1:18", "texto": "Vinde, pois, e arrazoemos, diz o Senhor: ainda que os vossos pecados são como a escarlata, eles se tornarão brancos como a neve; ainda que são vermelhos como o carmesim, tornar-se-ão como a lã."},
@@ -88,13 +88,13 @@
     {"id": "orgulho", "titulo": "Orgulho", "icone": "🦚", "categoria": "carater", "refs": [
       {"ref": "pv 16:18", "texto": "A soberba precede a destruição, e a altivez do espírito precede a queda."},
       {"ref": "tg 4:6", "texto": "Todavia, dá maior graça. Portanto diz: Deus resiste aos soberbos; dá, porém, graça aos humildes."},
-      {"ref": "rm 12:3", "texto": "Porque pela graça que me foi dada, digo a cada um dentre vós que não tenha de si mesmo mais alto conceito do que convém; mas que pense de si sobriamente, conforme a medida da fé que Deus, repartiu a cada um."},
+      {"ref": "rm 12:3", "texto": "Porque pela graça que me foi dada, digo a cada um dentre vós que não tenha de si mesmo mais alto conceito do que convém; mas que pense de si sobriamente, conforme a medida da fé que Deus repartiu a cada um."},
       {"ref": "pv 11:2", "texto": "Quando vem a soberba, então vem a desonra; mas com os humildes está a sabedoria."}
     ]},
     {"id": "sabedoria", "titulo": "Sabedoria", "icone": "📖", "categoria": "carater", "refs": [
       {"ref": "tg 1:5", "texto": "Ora, se algum de vós tem falta de sabedoria, peça-a a Deus, que a todos dá liberalmente e não censura, e ser-lhe-á dada."},
       {"ref": "pv 3:5-6", "texto": "Confia no Senhor de todo o teu coração, e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas."},
-      {"ref": "pv 9:10", "texto": "O temor do Senhor é o princípio sabedoria; e o conhecimento do Santo é o entendimento."},
+      {"ref": "pv 9:10", "texto": "O temor do Senhor é o princípio da sabedoria; e o conhecimento do Santo é o entendimento."},
       {"ref": "sl 90:12", "texto": "Ensina-nos a contar os nossos dias de tal maneira que alcancemos corações sábios."}
     ]},
     {"id": "gratidao", "titulo": "Gratidão", "icone": "🌻", "categoria": "carater", "refs": [
@@ -106,7 +106,7 @@
     {"id": "obediencia", "titulo": "Obediência", "icone": "🧭", "categoria": "carater", "refs": [
       {"ref": "jo 14:15", "texto": "Se me amardes, guardareis os meus mandamentos."},
       {"ref": "tg 1:22", "texto": "E sede cumpridores da palavra e não somente ouvintes, enganando-vos a vós mesmos."},
-      {"ref": "1sm 15:22", "texto": "Samuel, porém, disse: Tem, porventura, o Senhor tanto prazer em holocaustos e sacrifícios, como em que se obedeça à voz do Senhor? Eis que o obedecer é melhor do que o sacrificar, e o atender, do que a gordura de carneiros"},
+      {"ref": "1sm 15:22", "texto": "Samuel, porém, disse: Tem, porventura, o Senhor tanto prazer em holocaustos e sacrifícios, como em que se obedeça à voz do Senhor? Eis que o obedecer é melhor do que o sacrificar, e o atender, do que a gordura de carneiros."},
       {"ref": "dt 28:1", "texto": "Se ouvires atentamente a voz do Senhor teu Deus, tendo cuidado de guardar todos os seus mandamentos que eu hoje te ordeno, o Senhor teu Deus te exaltará sobre todas as nações da terra;"}
     ]},
     {"id": "familia", "titulo": "Família", "icone": "🏡", "categoria": "vida", "refs": [
@@ -143,7 +143,7 @@
       {"ref": "jr 17:14", "texto": "Cura-me, ó Senhor, e serei curado; salva-me, e serei salvo; pois tu és o meu louvor."},
       {"ref": "sl 103:2-3", "texto": "Bendize, ó minha alma, ao Senhor, e não te esqueças de nenhum dos seus benefícios. É ele quem perdoa todas as tuas iniqüidades, quem sara todas as tuas enfermidades,"},
       {"ref": "is 53:5", "texto": "Mas ele foi ferido por causa das nossas transgressões, e esmagado por causa das nossas iniqüidades; o castigo que nos traz a paz estava sobre ele, e pelas suas pisaduras fomos sarados."},
-      {"ref": "tg 5:14-15", "texto": "Está doente algum de vós? Chame os anciãos da igreja, e estes orem sobre ele, ungido-o com óleo em nome do Senhor; e a oração da fé salvará o doente, e o Senhor o levantará; e, se houver cometido pecados, ser-lhe-ão perdoados."}
+      {"ref": "tg 5:14-15", "texto": "Está doente algum de vós? Chame os anciãos da igreja, e estes orem sobre ele, ungindo-o com óleo em nome do Senhor; e a oração da fé salvará o doente, e o Senhor o levantará; e, se houver cometido pecados, ser-lhe-ão perdoados."}
     ]},
     {"id": "proposito", "titulo": "Propósito", "icone": "🎯", "categoria": "vida", "refs": [
       {"ref": "ef 2:10", "texto": "Porque somos feitura sua, criados em Cristo Jesus para boas obras, as quais Deus antes preparou para que andássemos nelas."},

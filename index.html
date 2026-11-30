@@ -13,9 +13,10 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080603'/%3E%3Cpath d='M12 18c7-3 14-3 20 1v29c-6-4-13-4-20-1z' fill='%23C8A020'/%3E%3Cpath d='M52 18c-7-3-14-3-20 1v29c6-4 13-4 20-1z' fill='%23E8C84A'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Inter';src:url('./inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('./playfair.woff2') format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('./playfair-italic.woff2') format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
 :root{
   --bg:#080603;--bg1:#12100A;--bg2:#1C1910;--bg3:#262216;
   --gold:#C8A020;--gold2:#E8C84A;--golddim:#7A6214;--goldfaint:rgba(200,160,32,.10);
@@ -50,8 +51,8 @@ button{cursor:pointer}
 .nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   background:none;border:none;color:var(--dim);font-size:11px;font-weight:500;transition:color .2s}
 .nb svg{width:22px;height:22px}
-#bnav .nb{font-size:10.5px;min-width:0}
-@media (max-width:340px){#bnav .nb{font-size:9.5px}}
+#bnav .nb{font-size:12px;min-width:0}
+@media (max-width:340px){#bnav .nb{font-size:11px}}
 .nb[aria-current="page"]{color:var(--gold2)}
 .nb[aria-current="page"] svg{filter:drop-shadow(0 0 6px rgba(200,160,32,.5))}
 
@@ -72,23 +73,23 @@ button{cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:12px;
   padding:13px 16px;font-size:14px;font-weight:700;min-height:48px;transition:transform .12s,background .3s}
 .btn:active{transform:scale(.97)}
-.btn-gold{background:linear-gradient(135deg,var(--golddim),var(--gold));color:#080603}
+.btn-gold{background:var(--gold);color:#080603}
 .btn-done{background:rgba(46,122,74,.22);border:1px solid var(--green);color:var(--greenl)}
 .btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--cream)}
-.btn-link{background:none;border:none;color:var(--gold2);font-weight:600;font-size:13px;padding:8px 4px;min-height:40px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn-link{background:none;border:none;color:var(--gold2);font-weight:600;font-size:13px;padding:8px 4px;min-height:48px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn-danger{background:transparent;border:1px solid var(--red);color:#E88;width:100%}
 .w100{width:100%}
 
 /* ── HOME ── */
-.statsrow{display:flex;gap:10px;padding:14px 18px}
-.spill{flex:1;background:var(--bg1);border:1px solid var(--border);border-radius:12px;padding:12px 8px;text-align:center}
-.spill .v{font-family:var(--ff);font-size:23px;font-weight:700;color:var(--gold);line-height:1}
-.spill .l{font-size:11px;color:var(--dim);margin-top:5px}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;padding-top:calc(env(safe-area-inset-top) + 24px)}
+.gear{width:48px;height:48px;flex-shrink:0;display:grid;place-items:center;background:var(--bg1);border:1px solid var(--border2);border-radius:14px;color:var(--cream)}
+.gear svg{width:22px;height:22px}
+.sumrow{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-bottom:14px}
+.spill .v{font-family:var(--ff);font-size:23px;font-weight:700;color:var(--gold);line-height:1.1}
+.spill .l{font-size:12px;color:var(--dim);margin-top:3px}
 .spill.ok .v{color:var(--greenl)}
 .spill.late .v{color:var(--amber)}
-
-.xpsec{padding:0 18px 14px}
-.xphdr{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.xphdr{display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:space-between;align-items:baseline;margin-bottom:7px}
 .xplvl{font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
 .xppts{font-size:12px;color:var(--dim)}
 .bar{height:6px;background:var(--bg2);border-radius:3px;overflow:hidden}
@@ -100,11 +101,19 @@ button{cursor:pointer}
 .treading{font-family:var(--ff);font-size:30px;font-weight:600;line-height:1.15;margin-bottom:5px}
 .tsub{font-size:13px;color:var(--dim);margin-bottom:16px}
 .tactions{display:flex;flex-direction:column;gap:6px}
+.tactions .btn-link{justify-content:center}
+.chlbl{font-size:12.5px;color:var(--dim);margin:10px 0 8px;text-align:center}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.chgrid a{min-height:48px;display:grid;place-items:center;border:1px solid var(--border2);border-radius:12px;color:var(--gold2);font-weight:700;text-decoration:none}
+.cycle{border-color:var(--border2)}
+.cycle p{font-size:13.5px;color:var(--dim);line-height:1.5;margin-bottom:12px}
 .pulse{animation:btnPulse .45s cubic-bezier(.36,.07,.19,.97)}
 @keyframes btnPulse{0%,100%{transform:scale(1)}30%{transform:scale(1.04)}60%{transform:scale(.98)}}
 
 .catch{border-color:rgba(224,163,58,.35);background:linear-gradient(160deg,var(--amberdim),var(--bg1) 60%)}
-.catch h3{font-size:15px;font-weight:700;margin-bottom:4px}
+.catch h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.catch #catch-sum{margin-bottom:4px}
+#catch-body{padding-top:8px}
 .catch p{font-size:13px;color:var(--dim);line-height:1.5;margin-bottom:12px}
 .catch .next{display:flex;align-items:center;gap:12px;background:var(--bg2);border-radius:12px;padding:10px 12px}
 .catch .next .n{font-family:var(--ff);font-size:20px;color:var(--amber);font-weight:700;min-width:44px;text-align:center}
@@ -113,7 +122,7 @@ button{cursor:pointer}
 .catch-sentence{font-size:15px!important;color:var(--cream)!important;line-height:1.55!important;margin-bottom:16px!important}
 .catch-sentence b{color:var(--amber)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips button{flex:1;min-width:0;white-space:nowrap;border:1px solid var(--border2);background:var(--bg2);border-radius:99px;padding:9px 6px;font-size:13px;font-weight:600;color:var(--dim);min-height:40px}
+.chips button{flex:1;min-width:0;white-space:nowrap;border:1px solid var(--border2);background:var(--bg2);border-radius:99px;padding:9px 6px;font-size:13px;font-weight:600;color:var(--dim);min-height:48px}
 .todo-more{background:none;border:1px dashed var(--border2)!important;justify-content:center;color:var(--dim);font-size:13px!important;font-weight:600;min-height:44px!important}
 .chips button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#080603}
 .todo{display:grid;gap:8px}
@@ -141,14 +150,7 @@ button{cursor:pointer}
 .sc.best .tag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--amber);color:#080603;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
 .sc.no{opacity:.5}
 .fcnote{font-size:12px;color:var(--dim);line-height:1.45;margin-top:10px}
-.mini{padding:8px 12px;min-height:40px;font-size:13px;border-radius:10px}
-
-.strk{display:flex;align-items:center;gap:14px}
-.sflame{font-size:32px;line-height:1}
-.snum{font-family:var(--ff);font-size:30px;font-weight:700;color:var(--gold);line-height:1}
-.slbl{font-size:12.5px;color:var(--dim);margin-top:2px}
-.sbest{margin-left:auto;text-align:right;font-size:12px;color:var(--dim)}
-.sbest b{display:block;font-size:17px;color:var(--cream)}
+.mini{padding:8px 12px;min-height:48px;font-size:13px;border-radius:10px}
 
 .rec{padding:4px 0 8px}
 .rechdr{display:flex;justify-content:space-between;align-items:baseline;padding:0 18px;margin-bottom:10px}
@@ -159,7 +161,7 @@ button{cursor:pointer}
   display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;overflow:hidden;scroll-snap-align:end;text-align:center}
 .dd::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;opacity:0}
 .dd .wd{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);font-weight:700}
-.dd .num{font-family:var(--ff);font-size:22px;font-weight:700;line-height:1;color:var(--dim2)}
+.dd .num{font-family:var(--ff);font-size:22px;font-weight:700;line-height:1;color:var(--dim)}
 .dd .ic{font-size:13px;height:16px}
 .dd .rd{font-size:11px;line-height:1.3;color:var(--dim);min-height:29px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dd.done{border-color:rgba(200,160,32,.35);background:linear-gradient(160deg,rgba(200,160,32,.08),var(--bg1))}
@@ -175,7 +177,7 @@ button{cursor:pointer}
 /* ── PLANO ── */
 .mtabs{display:flex;gap:7px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
 .mtabs::-webkit-scrollbar{display:none}
-.mtab{flex-shrink:0;padding:7px 13px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--dim);font-size:12.5px;font-weight:600;min-height:36px}
+.mtab{flex-shrink:0;padding:7px 13px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--dim);font-size:12.5px;font-weight:600;min-height:48px}
 .mtab[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#080603}
 .mtab .cnt{font-weight:400;opacity:.75;margin-left:4px}
 .planbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px 4px}
@@ -245,9 +247,9 @@ button.citem:active{background:var(--bg2)}
 .cinput:focus{border-color:var(--gold)}
 .carrow{color:var(--gold);font-size:18px}
 .seg{display:flex;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:3px;gap:3px;margin-top:10px}
-.seg button{flex:1;border:none;background:none;border-radius:9px;padding:9px 6px;font-size:13px;font-weight:600;color:var(--dim);min-height:40px}
+.seg button{flex:1;border:none;background:none;border-radius:9px;padding:9px 6px;font-size:13px;font-weight:600;color:var(--dim);min-height:48px}
 .seg button[aria-pressed="true"]{background:var(--gold);color:#080603}
-.foot{text-align:center;padding:16px 22px 24px;color:var(--dim2);font-size:12px;line-height:2}
+.foot{text-align:center;padding:16px 22px 24px;color:var(--dim);font-size:12px;line-height:2}
 
 /* ── TÓPICOS ── */
 .topback{padding:0 0 6px;min-height:36px}
@@ -264,7 +266,7 @@ button.citem:active{background:var(--bg2)}
 .vcard p{font-family:var(--ff);font-size:17px;line-height:1.6}
 .apoio{margin:4px 18px 12px;border:1px solid rgba(63,182,201,.4);background:var(--tealdim);border-radius:var(--r);padding:14px 16px;font-size:13.5px;line-height:1.55}
 .apoio a{color:var(--teal);font-weight:700}
-.credit{text-align:center;font-size:12px;color:var(--dim2);padding:12px 22px 4px;line-height:1.5}
+.credit{text-align:center;font-size:12px;color:var(--dim);padding:12px 22px 4px;line-height:1.5}
 .topmsg{margin:24px 18px;text-align:center;color:var(--dim);font-size:14px;line-height:1.6}
 .topmsg .btn{margin-top:14px}
 
@@ -280,8 +282,8 @@ button.citem:active{background:var(--bg2)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ── SHEETS / MODALS ── */
-.sheetwrap{position:fixed;inset:0;z-index:400;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
-.sheetwrap.show{opacity:1;pointer-events:auto}
+.sheetwrap{position:fixed;inset:0;z-index:400;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.sheetwrap.show{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .25s}
 .sheetwrap .bd{position:absolute;inset:0;background:rgba(8,6,3,.78);backdrop-filter:blur(6px)}
 .sheet{position:relative;width:100%;max-width:460px;background:var(--bg1);border:1px solid var(--border2);border-bottom:none;
   border-radius:22px 22px 0 0;padding:14px 22px calc(24px + env(safe-area-inset-bottom));transform:translateY(100%);
@@ -304,8 +306,9 @@ button.citem:active{background:var(--bg2)}
 .field input{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:16px;color:var(--cream);outline:none}
 .field input:focus{border-color:var(--gold)}
 
-#cel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,6,3,.85);backdrop-filter:blur(8px);z-index:300;opacity:0;pointer-events:none;transition:opacity .3s;padding:24px}
-#cel.show{opacity:1;pointer-events:auto}
+#cel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,6,3,.85);backdrop-filter:blur(8px);z-index:300;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s,visibility 0s .3s;padding:24px}
+#cel.show{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .3s}
+#recover{z-index:450}
 .celbox{background:var(--bg1);border:1px solid var(--border2);border-radius:20px;padding:32px 28px;text-align:center;max-width:300px;transform:scale(.92);transition:transform .3s}
 #cel.show .celbox{transform:none}
 .celicon{font-size:52px;margin-bottom:12px}
@@ -323,9 +326,12 @@ canvas#ptcl{position:fixed;inset:0;pointer-events:none;z-index:350}
 <!-- ═════════ HOME ═════════ -->
 <main id="s-home" class="screen active" aria-labelledby="htitle">
   <div class="hdr">
-    <div class="grt" id="grt">Bom dia</div>
-    <h1 class="htitle" id="htitle">Leitura de Hoje</h1>
-    <div class="hmeta" id="hmeta"></div>
+    <div>
+      <div class="grt" id="grt">Bom dia</div>
+      <h1 class="htitle" id="htitle">Leitura de Hoje</h1>
+      <div class="hmeta" id="hmeta"></div>
+    </div>
+    <button class="gear" id="gear" aria-label="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button>
   </div>
 
   <section class="card upd" id="upd" hidden aria-live="polite">
@@ -333,16 +339,11 @@ canvas#ptcl{position:fixed;inset:0;pointer-events:none;z-index:350}
     <button class="btn btn-gold mini" id="updgo">Atualizar</button>
   </section>
 
-  <div class="statsrow">
-    <div class="spill"><div class="v" id="s-read">0</div><div class="l">lidos</div></div>
-    <div class="spill"><div class="v" id="s-rem">365</div><div class="l">restantes</div></div>
-    <div class="spill" id="s-stat-box"><div class="v" id="s-stat">—</div><div class="l" id="s-stat-l">situação</div></div>
-  </div>
-
-  <div class="xpsec">
-    <div class="xphdr"><span class="xplvl" id="xplvl">Semente</span><span class="xppts" id="xppts">0 XP</span></div>
-    <div class="bar" role="progressbar" aria-label="Progresso do nível" id="xpbar"><span id="xpfill" style="width:0%"></span></div>
-  </div>
+  <section class="card cycle" id="cycle" hidden aria-labelledby="cycle-t">
+    <h2 id="cycle-t" style="font-family:var(--ff);margin-bottom:6px">Novo ciclo</h2>
+    <p>O ciclo atual vai para o histórico. Recorde, XP e conquistas são mantidos.</p>
+    <button class="btn btn-gold w100" id="cyclego">Iniciar novo plano</button>
+  </section>
 
   <section class="card tcard" aria-label="Leitura de hoje">
     <div class="tlbl" id="tlbl">Dia 1</div>
@@ -350,12 +351,25 @@ canvas#ptcl{position:fixed;inset:0;pointer-events:none;z-index:350}
     <div class="tsub" id="tsect">Pentateuco</div>
     <div class="tactions">
       <button class="btn btn-gold w100" id="btnok">Marcar como lido ✓</button>
-      <a class="btn-link" id="openread" target="_blank" rel="noopener">Abrir leitura na Bíblia Online ↗</a>
+      <div id="openread"></div>
     </div>
   </section>
 
+  <section class="card" aria-label="Resumo">
+    <div class="sumrow">
+      <div class="spill"><div class="v">🔥 <span id="snum">0</span></div><div class="l" id="slbl">dias seguidos</div></div>
+      <div class="spill"><div class="v" id="s-read">0</div><div class="l">lidos</div></div>
+      <div class="spill" id="s-stat-box"><div class="v" id="s-stat">—</div><div class="l" id="s-stat-l">situação</div></div>
+    </div>
+    <div class="xphdr"><span class="xplvl" id="xplvl">Semente</span><span class="xppts" id="xppts">0 XP</span></div>
+    <div class="bar" role="progressbar" aria-label="Progresso do nível" aria-valuemin="0" aria-valuemax="100" id="xpbar"><span id="xpfill" style="width:0%"></span></div>
+  </section>
+
   <section class="card catch" id="catch" hidden aria-labelledby="catch-t">
-    <h3 id="catch-t">Você está atrás no plano</h3>
+    <h3 id="catch-t">Vamos retomar?</h3>
+    <p id="catch-sum"></p>
+    <button class="btn-link" id="catch-toggle" aria-expanded="false" aria-controls="catch-body">Ver plano para alcançar ▾</button>
+    <div id="catch-body" hidden>
     <p class="catch-sentence" id="catch-p"></p>
     <div class="label" style="margin-bottom:8px">Alcançar em</div>
     <div class="chips" id="catch-chips" role="group" aria-label="Prazo para alcançar"></div>
@@ -363,12 +377,7 @@ canvas#ptcl{position:fixed;inset:0;pointer-events:none;z-index:350}
     <div class="todo" id="catch-list"></div>
     <div class="todo-done" id="catch-done" hidden>✓ Meta de hoje cumprida! Amanhã tem mais.</div>
     <button class="btn-link" id="catch-mode" hidden style="margin-top:8px">Prefere recomeçar no seu ritmo? Dia 1 hoje, sem perder nada →</button>
-  </section>
-
-  <section class="card strk" aria-label="Sequência">
-    <div class="sflame" aria-hidden="true">🔥</div>
-    <div><div class="snum" id="snum">0</div><div class="slbl" id="slbl">dias seguidos lendo</div></div>
-    <div class="sbest"><b id="sbest">0</b>recorde</div>
+    </div>
   </section>
 
   <section class="rec" aria-label="Últimos 14 dias">
@@ -426,6 +435,10 @@ canvas#ptcl{position:fixed;inset:0;pointer-events:none;z-index:350}
     <div class="fc" id="prev-fc" style="margin-bottom:0"></div>
     <div class="fcnote" id="prev-note"></div>
   </section>
+  <section class="card" id="histcard" hidden>
+    <div class="label" style="margin-bottom:10px">Ciclos anteriores</div>
+    <div class="fc" id="histlist" style="margin-bottom:0"></div>
+  </section>
   <section class="card">
     <div class="label" style="margin-bottom:14px">Seções da Bíblia</div>
     <div id="seclist"></div>
@@ -450,7 +463,7 @@ canvas#ptcl{position:fixed;inset:0;pointer-events:none;z-index:350}
 
 <!-- ═════════ CONFIG ═════════ -->
 <section id="s-cfg" class="screen" aria-labelledby="cfg-t">
-  <div class="shdr"><h1 class="stitle" id="cfg-t">Configurações</h1><div class="ssub">Personalize sua jornada</div></div>
+  <div class="shdr"><button class="btn-link topback" id="cfgback">← Início</button><h1 class="stitle" id="cfg-t">Configurações</h1><div class="ssub">Personalize sua jornada</div></div>
   <div class="csec">
     <h3>Perfil</h3>
     <div class="citem">
@@ -491,7 +504,6 @@ canvas#ptcl{position:fixed;inset:0;pointer-events:none;z-index:350}
       <div class="cil"><div class="cit">Restaurar backup</div><div class="cis">Use ao trocar de celular ou navegador</div></div>
       <span class="carrow" aria-hidden="true">↑</span>
     </button>
-    <input type="file" id="importfile" accept="application/json,.json" hidden>
     <button class="citem" id="btnshare">
       <div class="cil"><div class="cit">Compartilhar progresso</div><div class="cis">Envie um resumo para o grupo ou líder</div></div>
       <span class="carrow" aria-hidden="true">↗</span>
@@ -515,10 +527,10 @@ canvas#ptcl{position:fixed;inset:0;pointer-events:none;z-index:350}
   <button class="nb" data-nav="topicos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>Tópicos</button>
   <button class="nb" data-nav="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Progresso</button>
   <button class="nb" data-nav="conq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>Conquistas</button>
-  <button class="nb" data-nav="cfg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Config</button>
 </nav>
 </div>
 
+<input type="file" id="importfile" accept="application/json,.json" hidden>
 <div id="toast" role="status" aria-live="polite"></div>
 <canvas id="ptcl" aria-hidden="true"></canvas>
 
@@ -532,8 +544,20 @@ canvas#ptcl{position:fixed;inset:0;pointer-events:none;z-index:350}
     <div class="dmsect" id="dm-sect"></div>
     <div class="dmnote" id="dm-note"></div>
     <button class="btn btn-gold" id="dm-btn">Marcar como lido ✓</button>
-    <a class="btn btn-ghost" id="dm-open" target="_blank" rel="noopener" style="width:100%;margin-bottom:10px;text-decoration:none">Abrir leitura ↗</a>
+    <div id="dm-open" style="margin-bottom:12px"></div>
     <button class="btn btn-ghost" data-close style="border-color:var(--border)">Fechar</button>
+  </div>
+</div>
+
+<!-- Recuperação de dados -->
+<div class="sheetwrap" id="recover" role="alertdialog" aria-modal="true" aria-labelledby="rc-t" aria-describedby="rc-d">
+  <div class="bd"></div>
+  <div class="sheet ob">
+    <h2 id="rc-t">Não foi possível ler seu progresso</h2>
+    <p id="rc-d"></p>
+    <button class="btn btn-gold" id="rc-restore">Restaurar um backup</button>
+    <button class="btn btn-ghost" id="rc-copy">Baixar cópia dos dados</button>
+    <button class="btn btn-ghost" id="rc-new">Recomeçar do zero</button>
   </div>
 </div>
 
@@ -618,26 +642,64 @@ const fmtShort = d => `${pad(d.getDate())} ${MON[d.getMonth()]}`;
 
 // ═══════════════════════ ESTADO ═══════════════════════
 // done: { [dia do plano]: 'AAAA-MM-DD' em que foi marcado }
-let S = { v: 3, name: '', mode: 'igreja', start: `${new Date().getFullYear()}-01-01`, done: {}, remTime: '07:00', celebrated: [], onboarded: false };
+const defaults = () => ({ v: 3, name: '', mode: 'igreja', start: `${new Date().getFullYear()}-01-01`, done: {}, remTime: '07:00', celebrated: [], history: [], earned: [], onboarded: false });
+let S = defaults();
+let locked = false, corruptRaw = null, copyKept = false, saveWarned = false;
 
-function save() { try { localStorage.setItem('b365v3', JSON.stringify(S)); } catch (e) {} }
+const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+const isDate = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && iso(parseISO(x)) === x;
+function checkDone(done) {
+  if (!isObj(done) || !Object.entries(done).every(([k, v]) => /^[1-9]\d*$/.test(k) && +k <= 365 && isDate(v))) throw new Error('leituras inválidas');
+}
+// Valida dados salvos ou de backup; campos secundários inválidos voltam ao padrão
+function sanitize(data) {
+  if (!isObj(data)) throw new Error('formato inválido');
+  const o = { ...defaults(), ...data };
+  checkDone(o.done);
+  if (!isDate(o.start)) throw new Error('data inválida');
+  if (!Array.isArray(o.history)) throw new Error('histórico inválido');
+  o.history.forEach(h => { if (!isObj(h) || !isDate(h.start)) throw new Error('histórico inválido'); checkDone(h.done); });
+  if (o.mode !== 'pessoal') o.mode = 'igreja';
+  if (typeof o.name !== 'string') o.name = '';
+  if (!/^\d{2}:\d{2}$/.test(o.remTime)) o.remTime = '07:00';
+  for (const k of ['celebrated', 'earned']) o[k] = Array.isArray(o[k]) ? o[k].filter(x => typeof x === 'string') : [];
+  if (o.catchUntil !== undefined && !isDate(o.catchUntil)) { delete o.catchUntil; delete o.catchKey; }
+  return o;
+}
+
+function save() {
+  if (locked) return false;   // não sobrescreve dados que não puderam ser lidos
+  try { localStorage.setItem('b365v3', JSON.stringify(S)); saveWarned = false; return true; }
+  catch (e) {
+    if (!saveWarned) { saveWarned = true; setTimeout(() => toast('⚠️ Não foi possível salvar. Faça um backup em Configurações.'), 50); }
+    return false;
+  }
+}
+function lockData(raw) {
+  locked = true; corruptRaw = raw;
+  if (raw != null) try { localStorage.setItem('b365v3-copia-' + Date.now(), raw); copyKept = true; } catch (e) {}
+}
 function load() {
+  let raw = null;
   try {
-    const raw = localStorage.getItem('b365v3');
-    if (raw) { S = { ...S, ...JSON.parse(raw) }; return; }
+    raw = localStorage.getItem('b365v3');
+    if (raw !== null) { S = sanitize(JSON.parse(raw)); return; }
     // Migração da versão anterior (b365v2): assume leitura no próprio dia
-    const old = JSON.parse(localStorage.getItem('b365v2') || 'null');
+    raw = localStorage.getItem('b365v2');
+    const old = JSON.parse(raw || 'null');
     if (old) {
       S.name = old.name || ''; S.remTime = old.remTime || '07:00';
       S.mode = 'igreja'; S.start = '2026-01-01'; S.onboarded = true;
       (old.completed || []).forEach(d => { S.done[d] = iso(new Date(2026, 0, d)); });
+      S = sanitize(S);
       S.celebrated = BADGES.filter(b => { const [a, t] = b.prog(stats()); return a >= t; }).map(b => b.id);
       save();
     }
-  } catch (e) {}
+  } catch (e) { S = defaults(); lockData(raw); }
 }
 
-const planDate = d => new Date(parseISO(S.start).getTime() + (d - 1) * DAY);
+const dateOfDay = (start, d) => { const x = parseISO(start); x.setDate(x.getDate() + d - 1); return x; };
+const planDate = d => dateOfDay(S.start, d);
 function todayDay() { return Math.max(1, Math.min(365, daysBetween(S.start, todayISO()) + 1)); }
 const beforeStart = () => daysBetween(S.start, todayISO()) < 0;
 const planOver = () => daysBetween(S.start, todayISO()) + 1 > 365;
@@ -646,6 +708,13 @@ const sectionOf = d => (SECTIONS.find(s => d >= s.s && d <= s.e) || {}).name || 
 function readingURL(d) {
   const m = READINGS[d - 1].match(/^(.+?) (\d+)/);
   return `https://www.bibliaonline.com.br/acf/${encodeURIComponent(ABBR[m[1]])}/${m[2]}`;
+}
+function chapterLinks(d) {
+  const [, book, first] = READINGS[d - 1].match(/^(.+?) (\d+)/);
+  const total = chaptersOf(d);
+  if (total === 1) return `<a class="btn-link" style="width:100%;justify-content:center" href="${readingURL(d)}" target="_blank" rel="noopener">Abrir leitura na Bíblia Online ↗</a>`;
+  return `<div class="chlbl">Abrir capítulo na Bíblia Online ↗</div><div class="chgrid">${range(+first, +first + total - 1).map(c =>
+    `<a href="https://www.bibliaonline.com.br/acf/${encodeURIComponent(ABBR[book])}/${c}" target="_blank" rel="noopener" aria-label="Abrir ${book} ${c}">${c}</a>`).join('')}</div>`;
 }
 function chaptersOf(d) { const m = READINGS[d - 1].match(/(\d+)(?:-(\d+))?$/); return (+(m[2] || m[1])) - (+m[1]) + 1; }
 
@@ -657,9 +726,10 @@ function stats() {
   const pending = range(1, planOver() ? 365 : today - 1).filter(d => !set.has(d));
   // XP: 10 por leitura + 5 se marcada no próprio dia do plano
   let xp = 0;
-  for (const d of set) xp += 10 + (S.done[d] === iso(planDate(d)) ? 5 : 0);
+  for (const c of [...S.history, S])
+    for (const [d, when] of Object.entries(c.done)) xp += 10 + (when === iso(dateOfDay(c.start, +d)) ? 5 : 0);
   // Sequência = dias do calendário seguidos em que você leu (hábito real)
-  const dates = [...new Set(Object.values(S.done))].sort();
+  const dates = [...new Set([...S.history, S].flatMap(c => Object.values(c.done)))].sort();
   let best = 0, run = 0, prev = null;
   for (const s of dates) { run = prev && daysBetween(prev, s) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = s; }
   const ds = new Set(dates); let cur = 0;
@@ -669,6 +739,29 @@ function stats() {
   return { set, total, today, pending, xp, best, cur, readToday: ds.has(todayISO()), chapters };
 }
 const levelOf = xp => LEVELS.find(l => xp >= l.min && xp < l.max) || LEVELS[LEVELS.length - 1];
+
+const isEarned = (b, st) => { const [a, t] = b.prog(st); return a >= t || S.earned.includes(b.id); };
+
+// ═══════════════════════ CICLOS ═══════════════════════
+// Arquiva o ciclo atual sem perder histórico, recorde, XP e conquistas
+function archiveCycle() {
+  if (!Object.keys(S.done).length) return;
+  const st = stats();
+  S.earned = [...new Set([...S.earned, ...BADGES.filter(b => isEarned(b, st)).map(b => b.id)])];
+  S.history.push({ start: S.start, mode: S.mode, done: S.done });
+  S.done = {};
+}
+// Data de início do próximo ciclo, ou null se ainda não for hora
+function nextStart() {
+  if (!planOver()) return null;
+  const n = S.mode === 'igreja' ? `${new Date().getFullYear()}-01-01` : todayISO();
+  return n > iso(planDate(365)) ? n : null;
+}
+// Muda o início do plano; arquiva se o ciclo terminou e o novo começa depois dele
+function setStart(start, mode = S.mode) {
+  if (planOver() && start > iso(planDate(365))) archiveCycle();
+  S.start = start; S.mode = mode; delete S.catchUntil; delete S.catchKey; activeMonth = null;
+}
 
 // ═══════════════════════ PREVISÃO ═══════════════════════
 const fmtDM = dt => `${dt.getDate()} ${MON[dt.getMonth()]}`;
@@ -765,13 +858,13 @@ function toggleDay(d, fromEl) {
 
 // ═══════════════════════ NAVEGAÇÃO ═══════════════════════
 let cur = 'home';
-const NAV_ORDER = ['home', 'plano', 'topicos', 'prog', 'conq', 'cfg'];
+const NAV_ORDER = ['home', 'plano', 'topicos', 'prog', 'conq'];
 function nav(id) {
   if (id === cur) return;
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nb').forEach(b => b.removeAttribute('aria-current'));
   document.getElementById('s-' + id).classList.add('active');
-  document.querySelector(`[data-nav="${id}"]`).setAttribute('aria-current', 'page');
+  document.querySelector(`[data-nav="${id}"]`)?.setAttribute('aria-current', 'page');
   cur = id;
   if (id === 'plano') renderPlano(true);
   if (id === 'topicos') renderTop();
@@ -790,12 +883,13 @@ app.addEventListener('touchend', e => {
   const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
   if (Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * .7) return;
   const i = NAV_ORDER.indexOf(cur);
+  if (i < 0) return;
   if (dx < 0 && i < NAV_ORDER.length - 1) nav(NAV_ORDER[i + 1]);
   if (dx > 0 && i > 0) nav(NAV_ORDER[i - 1]);
 }, {passive: true});
 
 // ═══════════════════════ HOME ═══════════════════════
-let showAllCatch = false;
+let showAllCatch = false, catchOpen = false;
 const $ = id => document.getElementById(id);
 function renderHome() {
   const st = stats(), d = st.today;
@@ -808,15 +902,18 @@ function renderHome() {
     $('hmeta').textContent = `Início em ${fmtShort(parseISO(S.start))}. Enquanto isso, você já pode adiantar leituras no Plano.`;
   } else if (planOver()) {
     $('htitle').textContent = st.total >= 365 ? 'Plano concluído! 🏆' : 'O período do plano terminou';
-    $('hmeta').textContent = st.total >= 365 ? 'Você leu a Bíblia inteira. Glória a Deus!' : `Faltam ${365 - st.total} leituras — continue no seu ritmo ou recomece em Config.`;
+    $('hmeta').textContent = st.total >= 365 ? 'Você leu a Bíblia inteira. Glória a Deus!' : `Neste ciclo, faltaram ${365 - st.total} leituras.`;
   } else {
     $('htitle').textContent = 'Leitura de Hoje';
     $('hmeta').textContent = `${S.mode === 'igreja' ? 'Com a igreja' : 'No seu ritmo'} · dia ${d} de 365`;
   }
 
-  // Estatísticas
+  const ns = nextStart();
+  $('cycle').hidden = !ns;
+  if (ns) { $('cycle-t').textContent = `Plano ${ns.slice(0, 4)}`; $('cyclego').textContent = `Iniciar plano ${ns.slice(0, 4)}`; }
+
+  // Resumo
   $('s-read').textContent = st.total;
-  $('s-rem').textContent = 365 - st.total;
   const box = $('s-stat-box'), n = st.pending.length;
   const extra = st.total - (isDone(d) ? d : d - 1);
   if (n === 0) {
@@ -836,7 +933,7 @@ function renderHome() {
   $('tlbl').textContent = `📖 Dia ${d} · ${fmtShort(planDate(d))}`;
   $('treading').textContent = READINGS[d - 1];
   $('tsect').textContent = `${sectionOf(d)} · ${chaptersOf(d)} ${chaptersOf(d) > 1 ? 'capítulos' : 'capítulo'}`;
-  $('openread').href = readingURL(d);
+  $('openread').innerHTML = chapterLinks(d);
   const btn = $('btnok'), dn = isDone(d);
   btn.textContent = dn ? '✓ Lido! Toque para desfazer' : 'Marcar como lido ✓';
   btn.className = 'btn w100 ' + (dn ? 'btn-done' : 'btn-gold') + (btn.classList.contains('pulse') ? ' pulse' : '');
@@ -846,7 +943,10 @@ function renderHome() {
   if (n > 0 && !beforeStart() && !planOver()) {
     cc.hidden = false;
     const cp = catchPlan(st);
-    $('catch-t').textContent = n === 1 ? 'Você está 1 leitura atrás' : `Você está ${n} leituras atrás`;
+    $('catch-sum').textContent = `Pendentes: ${n} · cerca de ${cp.totalCh} capítulos por dia`;
+    $('catch-body').hidden = !catchOpen;
+    $('catch-toggle').textContent = catchOpen ? 'Ocultar plano ▴' : 'Ver plano para alcançar ▾';
+    $('catch-toggle').setAttribute('aria-expanded', catchOpen);
     $('catch-p').innerHTML = `Para alcançar até <b>${fmtDM(cp.until)}</b>, leia cerca de <b>${cp.totalCh} capítulos por dia</b> (≈ ${fmtMin(cp.totalCh)}), já contando a leitura de hoje.`;
     $('catch-chips').innerHTML = cp.opts.map(o => `<button data-t="${o.T}" data-k="${o.key}" aria-pressed="${o.key === cp.key}">${o.label}</button>`).join('');
     $('catch-chips').querySelectorAll('button').forEach(b => b.onclick = () => {
@@ -868,8 +968,7 @@ function renderHome() {
 
   // Sequência
   $('snum').textContent = st.cur;
-  $('slbl').textContent = st.cur === 1 ? 'dia seguido lendo' : 'dias seguidos lendo';
-  $('sbest').textContent = st.best;
+  $('slbl').textContent = st.cur === 1 ? 'dia seguido' : 'dias seguidos';
 
   // Últimos 14 dias
   const row = $('drow'); row.innerHTML = '';
@@ -892,6 +991,14 @@ function renderHome() {
   $('recount').textContent = shown ? `${cnt}/${shown} lidos` : '';
   requestAnimationFrame(() => { row.scrollLeft = row.scrollWidth; });
 }
+$('gear').addEventListener('click', () => { nav('cfg'); $('cfgback').focus(); });
+$('cfgback').addEventListener('click', () => { nav('home'); $('gear').focus(); });
+$('catch-toggle').addEventListener('click', () => { catchOpen = !catchOpen; renderHome(); });
+$('cyclego').addEventListener('click', () => {
+  const ns = nextStart(); if (!ns) return;
+  if (!confirm(`Iniciar o plano ${ns.slice(0, 4)}? O ciclo atual vai para o histórico.`)) return;
+  setStart(ns); save(); renderAll(); toast('Novo plano iniciado. Boa leitura!');
+});
 $('btnok').addEventListener('click', e => {
   const b = e.currentTarget; b.classList.add('pulse');
   b.addEventListener('animationend', () => b.classList.remove('pulse'), {once: true});
@@ -1019,7 +1126,9 @@ function renderProg() {
   $('pg-read').textContent = st.total;
   $('pg-ch').textContent = st.chapters.toLocaleString('pt-BR');
   $('pg-strk').textContent = st.best;
-  $('pg-bdg').textContent = BADGES.filter(b => { const [a, t] = b.prog(st); return a >= t; }).length;
+  $('pg-bdg').textContent = BADGES.filter(b => isEarned(b, st)).length;
+  $('histcard').hidden = !S.history.length;
+  $('histlist').innerHTML = [...S.history].reverse().map(h => `<div class="fc-row"><span>Início em ${fmtShort(parseISO(h.start))} ${h.start.slice(0, 4)}</span><b>${Object.keys(h.done).length}/365</b></div>`).join('');
   $('pphrase').textContent = PHRASES[Math.floor(st.total / 74) % PHRASES.length];
   const f = forecast(st);
   const paceWeek = Math.round(f.pace * 7 * 10) / 10;
@@ -1055,7 +1164,7 @@ function renderProg() {
 function renderConq() {
   const st = stats(); let n = 0;
   $('agrid').innerHTML = BADGES.map(b => {
-    const [a, t] = b.prog(st), on = a >= t; if (on) n++;
+    const [a, t] = b.prog(st), on = isEarned(b, st); if (on) n++;
     return `<div class="bcard ${on ? 'on' : 'off'}"><span class="bicon" aria-hidden="true">${b.icon}</span>
       <div class="bname">${b.name}</div><div class="bdesc">${b.desc}</div>
       ${on ? '<div class="bunlk">✦ Desbloqueada</div>' : `<div class="bprog"><div class="bar"><span style="width:${a / t * 100}%"></span></div><small>${a} de ${t}</small></div>`}</div>`;
@@ -1087,7 +1196,8 @@ $('cfgname').addEventListener('input', e => { S.name = e.target.value.trim(); sa
 $('remtime').addEventListener('change', e => { S.remTime = e.target.value || '07:00'; save(); });
 $('cfgstart').addEventListener('change', e => {
   if (!e.target.value) return;
-  S.start = e.target.value; save(); renderAll(); renderCfg(); toast('Início do plano atualizado');
+  if (!isDate(e.target.value)) return;
+  setStart(e.target.value); save(); renderAll(); renderCfg(); toast('Início do plano atualizado');
 });
 function switchMode(m) {
   if (m === S.mode) return;
@@ -1096,7 +1206,7 @@ function switchMode(m) {
     ? 'Seguir o calendário da igreja? O Dia 1 passa a ser 1º de janeiro. Suas leituras marcadas continuam salvas.'
     : 'Começar no seu ritmo? O Dia 1 passa a ser hoje. Suas leituras marcadas continuam salvas.';
   if (!confirm(msg)) return;
-  S.mode = m; S.start = newStart; save(); renderAll(); renderCfg();
+  setStart(newStart, m); save(); renderAll(); renderCfg();
   toast(m === 'igreja' ? 'Agora você segue o calendário da igreja' : 'Agora é no seu ritmo — hoje é o Dia 1');
 }
 document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => switchMode(b.dataset.mode)));
@@ -1134,9 +1244,14 @@ $('importfile').addEventListener('change', async e => {
   const f = e.target.files[0]; if (!f) return;
   try {
     const d = JSON.parse(await f.text());
-    if (d.app !== 'biblia365' || typeof d.done !== 'object') throw new Error('arquivo inválido');
-    if (!confirm(`Restaurar backup com ${Object.keys(d.done).length} leituras? O progresso atual será substituído.`)) return;
-    delete d.app; S = {...S, ...d, onboarded: true}; save(); renderAll(); renderCfg(); toast('Backup restaurado');
+    if (!isObj(d) || d.app !== 'biblia365' || !isObj(d.done) || !d.start) throw new Error('arquivo inválido');
+    delete d.app;
+    const next = { ...sanitize(d), onboarded: true };
+    if (confirm(`Restaurar backup com ${Object.keys(next.done).length} leituras no ciclo atual? O progresso atual será substituído.`)) {
+      S = next; locked = false; activeMonth = null; $('recover').classList.remove('show');
+      if (save()) toast('Backup restaurado');
+      renderAll(); renderCfg();
+    }
   } catch (err) { toast('Não foi possível ler o backup'); }
   e.target.value = '';
 });
@@ -1150,7 +1265,7 @@ $('btnshare').addEventListener('click', async () => {
 });
 $('btnreset').addEventListener('click', () => {
   if (!confirm('Apagar todo o progresso? Dica: faça um backup antes. Esta ação não pode ser desfeita.')) return;
-  S.done = {}; S.celebrated = []; save(); renderAll(); nav('home'); toast('Progresso zerado');
+  S.done = {}; S.celebrated = []; S.history = []; S.earned = []; delete S.catchUntil; delete S.catchKey; save(); renderAll(); nav('home'); toast('Progresso zerado');
 });
 
 // ═══════════════════════ MODAL DO DIA ═══════════════════════
@@ -1162,7 +1277,7 @@ function openDay(d) {
   $('dm-reading').textContent = READINGS[d - 1];
   $('dm-sect').textContent = `${sectionOf(d)} · ${chaptersOf(d)} ${chaptersOf(d) > 1 ? 'capítulos' : 'capítulo'}`;
   $('dm-note').textContent = isDone(d) ? `Lido em ${fmtShort(parseISO(S.done[d]))}.` : d > t ? 'Leitura futura — você pode adiantar se quiser.' : d < t ? 'Leitura pendente.' : 'Leitura de hoje.';
-  $('dm-open').href = readingURL(d);
+  $('dm-open').innerHTML = chapterLinks(d);
   const b = $('dm-btn');
   b.textContent = isDone(d) ? '✓ Lido — toque para desfazer' : 'Marcar como lido ✓';
   b.className = 'btn ' + (isDone(d) ? 'btn-done' : 'btn-gold');
@@ -1171,7 +1286,34 @@ function openDay(d) {
 function closeDay() { dm.classList.remove('show'); mDay = null; }
 dm.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeDay));
 $('dm-btn').addEventListener('click', e => { if (mDay == null) return; toggleDay(mDay, e.currentTarget); openDay(mDay); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDay(); if ($('cel').classList.contains('show')) closeCel(); } });
+// O diálogo do topo mantém o foco; o restante da página fica inerte
+const DIALOGS = ['recover', 'cel', 'onboard', 'daymodal'];   // do topo para o fundo
+const topDialog = () => DIALOGS.map($).find(x => x.classList.contains('show'));
+let opener = null, wasOpen = false;
+function syncDialogs() {
+  const top = topDialog();
+  if (top && !wasOpen) opener = document.activeElement;
+  $('app').inert = !!top;
+  DIALOGS.forEach(id => { $(id).inert = !!top && $(id) !== top; });
+  if (top && !top.contains(document.activeElement)) setTimeout(() => { if (topDialog() === top && !top.contains(document.activeElement)) top.querySelector('button, input')?.focus(); }, 60);
+  if (!top && wasOpen) {
+    const back = opener && opener.isConnected && opener !== document.body ? opener : document.querySelector('.nb[aria-current="page"]');
+    back?.focus({preventScroll: true});
+  }
+  wasOpen = !!top;
+}
+const dialogWatch = new MutationObserver(syncDialogs);
+DIALOGS.forEach(id => dialogWatch.observe($(id), {attributes: true, attributeFilter: ['class']}));
+document.addEventListener('keydown', e => {
+  const top = topDialog(); if (!top) return;
+  if (e.key === 'Escape') { if (top.id === 'daymodal') closeDay(); else if (top.id === 'cel') closeCel(); return; }
+  if (e.key !== 'Tab') return;
+  const f = [...top.querySelectorAll('button, input, a[href]')].filter(x => x.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1], out = !top.contains(document.activeElement);
+  if (e.shiftKey && (out || document.activeElement === first)) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && (out || document.activeElement === last)) { e.preventDefault(); first.focus(); }
+});
 
 // ═══════════════════════ BOAS-VINDAS ═══════════════════════
 let obMode = 'igreja';
@@ -1227,9 +1369,19 @@ function renderAll() {
   if (cur === 'prog') renderProg();
   if (cur === 'conq') renderConq();
 }
+$('rc-restore').addEventListener('click', () => $('importfile').click());
+$('rc-copy').addEventListener('click', () => download('biblia365-dados-nao-lidos.txt', corruptRaw || '', 'text/plain'));
+$('rc-new').addEventListener('click', () => {
+  if (!confirm('Recomeçar do zero? Baixe uma cópia dos dados antes.')) return;
+  locked = false; S = defaults(); $('recover').classList.remove('show'); renderAll(); showOnboard();
+});
 load();
 renderAll();
-if (!S.onboarded) showOnboard();
+if (locked) {
+  $('rc-d').textContent = copyKept ? 'Uma cópia dos dados foi guardada neste aparelho. Escolha como continuar.' : 'Não foi possível guardar uma cópia. Nada será sobrescrito até você escolher como continuar.';
+  $('rc-copy').hidden = corruptRaw == null;
+  $('recover').classList.add('show');
+} else if (!S.onboarded) showOnboard();
 // Atualiza ao virar o dia com o app aberto
 let lastDay = todayISO();
 setInterval(() => { if (todayISO() !== lastDay) { lastDay = todayISO(); renderAll(); } }, 60e3);

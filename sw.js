@@ -1,11 +1,12 @@
 // Bíblia 365 — service worker: funciona offline e permite instalar o app
 const PREFIX = 'biblia365-';
-const CACHE = PREFIX + 'v4';
+const CACHE = PREFIX + 'v5';
 const TIMEOUT_MS = 3000;
-const ASSETS = ['./', './index.html', './manifest.json', './topicos.json', './icon-192.png', './icon-512.png'];
+const ASSETS = ['./', './index.html', './manifest.json', './topicos.json', './icon-192.png', './icon-512.png',
+  './inter.woff2', './playfair.woff2', './playfair-italic.woff2'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
