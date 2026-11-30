@@ -1,11 +1,11 @@
 {
+  "id": "./index.html",
   "name": "Bíblia 365 · Zion",
   "short_name": "Bíblia 365",
   "description": "Plano de leitura bíblica em 1 ano — Zion Church",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "lang": "pt-BR",
   "background_color": "#080603",
   "theme_color": "#080603",
