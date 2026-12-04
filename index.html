@@ -214,11 +214,6 @@ button{cursor:pointer}
 .secitem:last-child{margin-bottom:0}
 .sechdr{display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px}
 .secpct{color:var(--gold);font-weight:600}
-.hgrid{display:grid;grid-template-columns:repeat(21,1fr);gap:3px;margin-top:12px}
-.hc{aspect-ratio:1;border-radius:2px;background:var(--bg2)}
-.hc.done{background:var(--gold)}
-.hc.today{background:var(--teal)}
-.hc.miss{background:var(--amber);opacity:.45}
 .legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:12px;color:var(--dim)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 
@@ -367,6 +362,37 @@ canvas#ptcl{position:fixed;inset:0;pointer-events:none;z-index:350}
 .spill .v,.snum,.rpct,.pstat .vv,.dd .num,.sc .k{letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .pphrase{font-style:normal}
 .vcard p{line-height:1.65}
+
+/* capítulos */
+.chlist{display:grid;gap:8px;margin-top:10px}
+.chrow{display:flex;gap:8px}
+.chrow button{flex:1;display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;text-align:left;background:var(--bg2);border:1px solid transparent;border-radius:16px;font-size:14.5px;font-weight:600}
+.chrow .box{width:24px;height:24px;border-radius:50%;border:2px solid var(--border2);display:grid;place-items:center;flex-shrink:0;font-size:13px;color:#000}
+.chrow button[aria-pressed="true"] .box{background:var(--gold);border-color:var(--gold)}
+.chrow button[aria-pressed="true"] .txt{color:var(--dim)}
+.chrow a{width:52px;display:grid;place-items:center;background:var(--bg2);border-radius:16px;color:var(--gold2);text-decoration:none;font-weight:700}
+/* mapa: ano resumido + calendário do mês */
+.year{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.mo{background:var(--bg2);border:1px solid transparent;border-radius:12px;padding:8px;min-height:58px;text-align:left;font-size:12px}
+.mo[aria-pressed="true"]{border-color:var(--gold)}
+.mo .bar{height:5px;margin:6px 0 4px;background:var(--bg3);display:block}
+.mo .bar>span{display:block}
+.mo small{display:block;font-size:11px;color:var(--dim)}
+.calnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:18px 0 12px;font-weight:700}
+.calnav button{width:48px;height:48px;border:none;border-radius:14px;background:var(--bg2);font-size:20px}
+.calnav button:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal b{font-size:11px;color:var(--dim)}
+.cal button,.cal .off{aspect-ratio:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:none;border-radius:10px;font-size:13px;font-weight:600;line-height:1.1}
+.cal button{background:var(--bg2)}
+.cal .off{color:var(--dim2)}
+.cal small{font-size:9px}
+.cal .done,.legend i.done{background:var(--gold);color:#000}
+.cal .miss,.legend i.miss{background:#5C4521}
+.cal .today{background:var(--teal);color:#000}
+.cal .part,.legend i.part{background:linear-gradient(135deg,var(--gold) 50%,#5C4521 50%);color:#000}
+.cal .today.part{background:linear-gradient(135deg,var(--gold) 50%,var(--teal) 50%)}
+.cal .now{outline:2px solid var(--teal);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -494,11 +520,14 @@ canvas#ptcl{position:fixed;inset:0;pointer-events:none;z-index:350}
   </section>
   <section class="card">
     <div class="label">Mapa do plano · 365 dias</div>
-    <div class="hgrid" id="hgrid" role="img" aria-label="Mapa de leituras do plano"></div>
+    <div class="year" id="year" role="group" aria-label="Meses do plano"></div>
+    <div class="calnav"><button id="calprev" aria-label="Mês anterior">‹</button><span id="caltitle" aria-live="polite"></span><button id="calnext" aria-label="Próximo mês">›</button></div>
+    <div class="cal" id="cal" data-hscroll></div>
     <div class="legend">
-      <span><i style="background:var(--gold)"></i>lido</span>
+      <span><i class="done"></i>lido</span>
+      <span><i class="part"></i>parcial</span>
       <span><i style="background:var(--teal)"></i>hoje</span>
-      <span><i style="background:var(--amber);opacity:.45"></i>pendente</span>
+      <span><i class="miss"></i>pendente</span>
       <span><i style="background:var(--bg2);border:1px solid var(--border)"></i>a ler</span>
     </div>
   </section>
@@ -691,7 +720,7 @@ const fmtShort = d => `${pad(d.getDate())} ${MON[d.getMonth()]}`;
 
 // ═══════════════════════ ESTADO ═══════════════════════
 // done: { [dia do plano]: 'AAAA-MM-DD' em que foi marcado }
-const defaults = () => ({ v: 3, name: '', mode: 'igreja', start: `${new Date().getFullYear()}-01-01`, done: {}, remTime: '07:00', celebrated: [], history: [], earned: [], onboarded: false });
+const defaults = () => ({ v: 3, name: '', mode: 'igreja', start: `${new Date().getFullYear()}-01-01`, done: {}, partial: {}, remTime: '07:00', celebrated: [], history: [], earned: [], onboarded: false });
 let S = defaults();
 let locked = false, corruptRaw = null, copyKept = false, saveWarned = false;
 
@@ -708,6 +737,8 @@ function sanitize(data) {
   if (!isDate(o.start)) throw new Error('data inválida');
   if (!Array.isArray(o.history)) throw new Error('histórico inválido');
   o.history.forEach(h => { if (!isObj(h) || !isDate(h.start)) throw new Error('histórico inválido'); checkDone(h.done); });
+  // capítulos marcados em leituras ainda não concluídas (backups antigos não têm)
+  o.partial = isObj(o.partial) ? Object.fromEntries(Object.entries(o.partial).filter(([k, v]) => /^[1-9]\d*$/.test(k) && +k <= 365 && Array.isArray(v) && v.every(Number.isInteger))) : {};
   if (o.mode !== 'pessoal') o.mode = 'igreja';
   if (typeof o.name !== 'string') o.name = '';
   if (!/^\d{2}:\d{2}$/.test(o.remTime)) o.remTime = '07:00';
@@ -762,8 +793,21 @@ function chapterLinks(d) {
   const [, book, first] = READINGS[d - 1].match(/^(.+?) (\d+)/);
   const total = chaptersOf(d);
   if (total === 1) return `<a class="btn-link" style="width:100%;justify-content:center" href="${readingURL(d)}" target="_blank" rel="noopener">Abrir leitura na Bíblia Online ↗</a>`;
-  return `<div class="chlbl">Abrir capítulo na Bíblia Online ↗</div><div class="chgrid">${range(+first, +first + total - 1).map(c =>
-    `<a href="https://www.bibliaonline.com.br/acf/${encodeURIComponent(ABBR[book])}/${c}" target="_blank" rel="noopener" aria-label="Abrir ${book} ${c}">${c}</a>`).join('')}</div>`;
+  const read = readChapters(d);
+  return `<div class="chlbl">${read.length} de ${total} capítulos lidos</div><div class="chlist">${range(+first, +first + total - 1).map(c =>
+    `<div class="chrow"><button data-ch="${c}" data-day="${d}" aria-pressed="${read.includes(c)}"><span class="box" aria-hidden="true">${read.includes(c) ? '✓' : ''}</span><span class="txt">${book} ${c}</span></button><a href="https://www.bibliaonline.com.br/acf/${encodeURIComponent(ABBR[book])}/${c}" target="_blank" rel="noopener" aria-label="Abrir ${book} ${c} na Bíblia Online">↗</a></div>`).join('')}</div>`;
+}
+const chapterList = d => range(+READINGS[d - 1].match(/^.+? (\d+)/)[1], +READINGS[d - 1].match(/^.+? (\d+)/)[1] + chaptersOf(d) - 1);
+const readChapters = d => { const all = chapterList(d); return isDone(d) ? all : all.filter(c => (S.partial[d] || []).includes(c)); };
+function toggleChapter(d, c, el) {
+  const all = chapterList(d), read = new Set(readChapters(d));
+  read.has(c) ? read.delete(c) : read.add(c);
+  if (read.size === all.length) return toggleDay(d, el);   // último capítulo: conclui o dia (XP e conquistas)
+  const wasDone = isDone(d);
+  delete S.done[d];
+  if (read.size) S.partial[d] = [...read]; else delete S.partial[d];
+  save(); renderAll();
+  if (wasDone) toast('Leitura reaberta');
 }
 function chaptersOf(d) { const m = READINGS[d - 1].match(/(\d+)(?:-(\d+))?$/); return (+(m[2] || m[1])) - (+m[1]) + 1; }
 
@@ -794,6 +838,7 @@ const isEarned = (b, st) => { const [a, t] = b.prog(st); return a >= t || S.earn
 // ═══════════════════════ CICLOS ═══════════════════════
 // Arquiva o ciclo atual sem perder histórico, recorde, XP e conquistas
 function archiveCycle() {
+  S.partial = {};
   if (!Object.keys(S.done).length) return;
   const st = stats();
   S.earned = [...new Set([...S.earned, ...BADGES.filter(b => isEarned(b, st)).map(b => b.id)])];
@@ -892,6 +937,7 @@ function catchPlan(st = stats()) {
 // ═══════════════════════ AÇÕES ═══════════════════════
 function setDone(d, on) {
   if (on) S.done[d] = todayISO(); else delete S.done[d];
+  delete S.partial[d];
   save(); renderAll(); checkBadges();
 }
 
@@ -917,7 +963,7 @@ function nav(id) {
   cur = id;
   if (id === 'plano') renderPlano(true);
   if (id === 'topicos') renderTop();
-  if (id === 'prog') renderProg();
+  if (id === 'prog') { mapMonth = null; renderProg(); }
   if (id === 'conq') renderConq();
   if (id === 'cfg') renderCfg();
 }
@@ -1007,7 +1053,7 @@ function renderHome() {
     const visible = showAllCatch ? cp.list : cp.list.filter(x => pendingFirst.slice(0, 4).includes(x));
     $('catch-list').innerHTML = visible.map(x => `<button data-d="${x}" class="${isDone(x) ? 'on' : ''}" aria-pressed="${isDone(x)}">
         <span class="box">${isDone(x) ? '✓' : ''}</span>
-        <span class="txt">${READINGS[x - 1]}<small>Dia ${x} · ${fmtShort(planDate(x))} · ${chaptersOf(x)} cap.</small></span></button>`).join('')
+        <span class="txt">${READINGS[x - 1]}<small>Dia ${x} · ${fmtShort(planDate(x))} · ${!isDone(x) && readChapters(x).length ? `${readChapters(x).length}/` : ''}${chaptersOf(x)} cap.</small></span></button>`).join('')
       + (cp.list.length > visible.length ? `<button class="todo-more" id="catch-more">Ver todas as ${cp.list.length} leituras de hoje</button>` : '');
     $('catch-list').querySelectorAll('button[data-d]').forEach(b => b.onclick = e => toggleDay(+b.dataset.d, e.currentTarget));
     const more = $('catch-more'); if (more) more.onclick = () => { showAllCatch = true; renderHome(); };
@@ -1089,7 +1135,7 @@ function renderPlano(reset) {
   mb.textContent = `Marcar ${pend.length} pendente${pend.length > 1 ? 's' : ''} até hoje`;
   mb.onclick = () => {
     if (!confirm(`Marcar ${pend.length} leitura${pend.length > 1 ? 's' : ''} deste mês como lida${pend.length > 1 ? 's' : ''}?`)) return;
-    const t = todayISO(); pend.forEach(d => { S.done[d] = t; });
+    const t = todayISO(); pend.forEach(d => { S.done[d] = t; delete S.partial[d]; });
     save(); renderAll(); checkBadges(); toast(`✓ ${pend.length} leitura${pend.length > 1 ? 's' : ''} marcada${pend.length > 1 ? 's' : ''}`);
   };
   const list = $('plist'); list.innerHTML = '';
@@ -1101,7 +1147,7 @@ function renderPlano(reset) {
     it.setAttribute('aria-label', `Dia ${d}, ${READINGS[d - 1]}, ${done ? 'lido' : isT ? 'hoje' : miss ? 'pendente' : 'a ler'}`);
     it.innerHTML = `<div class="pdn ${cls}">${d}</div>
       <div class="pinfo"><div class="prt ${done ? 'done' : ''}">${READINGS[d - 1]}</div>
-      <div class="pdate">${WD[planDate(d).getDay()]}, ${fmtShort(planDate(d))} · ${sectionOf(d)}${isT ? ' · <b style="color:var(--teal)">hoje</b>' : ''}</div></div>
+      <div class="pdate">${WD[planDate(d).getDay()]}, ${fmtShort(planDate(d))} · ${sectionOf(d)}${!done && readChapters(d).length ? ` · ${readChapters(d).length}/${chaptersOf(d)} cap.` : ''}${isT ? ' · <b style="color:var(--teal)">hoje</b>' : ''}</div></div>
       <div class="pchk ${done ? 'on' : ''}">${done ? '<svg width="12" height="12" viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round"/></svg>' : ''}</div>`;
     it.onclick = () => openDay(d);
     list.appendChild(it);
@@ -1200,14 +1246,49 @@ function renderProg() {
     return `<div class="secitem"><div class="sechdr"><span>${s.icon} ${s.name}</span><span class="secpct">${dn}/${tot}</span></div>
       <div class="bar" role="progressbar" aria-label="${s.name}" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><span style="width:${p}%"></span></div></div>`;
   }).join('');
-  const hg = $('hgrid'); hg.innerHTML = '';
-  for (let d = 1; d <= 365; d++) {
-    const el = document.createElement('div');
-    el.className = 'hc ' + (isDone(d) ? 'done' : d === st.today && !beforeStart() ? 'today' : d < st.today && !beforeStart() ? 'miss' : '');
-    el.title = `Dia ${d} · ${fmtShort(planDate(d))}: ${READINGS[d - 1]}`;
-    hg.appendChild(el);
-  }
+  renderMap();
 }
+
+// Mapa: 12 meses resumidos + calendário do mês escolhido (toque no dia abre a leitura)
+let mapMonth = null; // 'AAAA-MM'
+const MONTHS_FULL = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const monthKey = dt => `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}`;
+function renderMap() {
+  const months = monthsOfPlan(), today = todayDay(), started = !beforeStart();
+  if (!months.some(m => m.key === mapMonth)) mapMonth = (months.find(m => m.key === monthKey(planDate(today))) || months[0]).key;
+  const i = months.findIndex(m => m.key === mapMonth), month = months[i];
+  $('year').innerHTML = months.map(m => {
+    const p = Math.floor(m.days.filter(isDone).length / m.days.length * 100);
+    const name = m.label[0] + m.label.slice(1).toLowerCase();
+    return `<button class="mo" data-month="${m.key}" aria-pressed="${m.key === mapMonth}" aria-label="${name}: ${p}% lido">${name}<span class="bar"><span style="width:${p}%"></span></span><small>${p}%</small></button>`;
+  }).join('');
+  const [y, mo] = mapMonth.split('-').map(Number);
+  $('caltitle').textContent = `${MONTHS_FULL[mo - 1]} ${y}`;
+  $('calprev').disabled = i === 0; $('calnext').disabled = i === months.length - 1;
+  const byDate = new Map(month.days.map(d => [planDate(d).getDate(), d]));
+  let html = ['D','S','T','Q','Q','S','S'].map(x => `<b aria-hidden="true">${x}</b>`).join('') + '<span></span>'.repeat(new Date(y, mo - 1, 1).getDay());
+  for (let n = 1; n <= new Date(y, mo, 0).getDate(); n++) {
+    const d = byDate.get(n);
+    if (!d) { html += `<span class="off">${n}</span>`; continue; }   // fora do período do plano
+    const done = isDone(d), read = done ? 0 : readChapters(d).length, isT = started && d === today;
+    const cls = [done ? 'done' : isT ? 'today' : started && d < today ? 'miss' : '', read ? 'part' : '', done && isT ? 'now' : ''].join(' ').trim();
+    const status = done ? 'lido' : read ? `${read} de ${chaptersOf(d)} capítulos` : isT ? 'hoje' : started && d < today ? 'pendente' : 'a ler';
+    html += `<button class="${cls}" data-cal="${d}" aria-label="${n}, ${READINGS[d - 1]}, ${status}">${n}${read ? `<small>${read}/${chaptersOf(d)}</small>` : ''}</button>`;
+  }
+  $('cal').innerHTML = html;
+}
+function stepMonth(n) {
+  const months = monthsOfPlan(), m = months[months.findIndex(x => x.key === mapMonth) + n];
+  if (m) { mapMonth = m.key; renderMap(); }
+}
+$('calprev').addEventListener('click', () => stepMonth(-1));
+$('calnext').addEventListener('click', () => stepMonth(1));
+$('year').addEventListener('click', e => {
+  const b = e.target.closest('[data-month]'); if (!b) return;
+  mapMonth = b.dataset.month; renderMap();
+  $('year').querySelector(`[data-month="${mapMonth}"]`).focus({preventScroll: true});
+});
+$('cal').addEventListener('click', e => { const b = e.target.closest('[data-cal]'); if (b) openDay(+b.dataset.cal); });
 
 // ═══════════════════════ CONQUISTAS ═══════════════════════
 function renderConq() {
@@ -1314,7 +1395,7 @@ $('btnshare').addEventListener('click', async () => {
 });
 $('btnreset').addEventListener('click', () => {
   if (!confirm('Apagar todo o progresso? Dica: faça um backup antes. Esta ação não pode ser desfeita.')) return;
-  S.done = {}; S.celebrated = []; S.history = []; S.earned = []; delete S.catchUntil; delete S.catchKey; save(); renderAll(); nav('home'); toast('Progresso zerado');
+  S.done = {}; S.partial = {}; S.celebrated = []; S.history = []; S.earned = []; delete S.catchUntil; delete S.catchKey; save(); renderAll(); nav('home'); toast('Progresso zerado');
 });
 
 // ═══════════════════════ MODAL DO DIA ═══════════════════════
@@ -1362,6 +1443,15 @@ document.addEventListener('keydown', e => {
   const first = f[0], last = f[f.length - 1], out = !top.contains(document.activeElement);
   if (e.shiftKey && (out || document.activeElement === first)) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && (out || document.activeElement === last)) { e.preventDefault(); first.focus(); }
+});
+
+// Marcação por capítulo (card de hoje e modal do dia)
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ch]'); if (!b) return;
+  const d = +b.dataset.day, c = b.dataset.ch, box = b.closest('#openread, #dm-open').id;
+  toggleChapter(d, +c, b);
+  if (box === 'dm-open') openDay(d);
+  setTimeout(() => $(box).querySelector(`[data-ch="${c}"]`)?.focus({preventScroll: true}), 80);
 });
 
 // ═══════════════════════ BOAS-VINDAS ═══════════════════════
